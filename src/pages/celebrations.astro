@@ -1,0 +1,13 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { cakes } from "../data/cakes";
+import CakeCard from "../components/CakeCard.astro";
+const selected = cakes.filter((cake) => ["birthday", "wedding", "anniversary"].includes(cake.categorySlug));
+---
+<MainLayout title="Celebrations" description="Cakes for birthdays, weddings, anniversaries and life's special moments.">
+  <main>
+    <section class="page-hero"><div class="container"><span class="eyebrow">For every reason to celebrate</span><h1>Made for <em class="gold">your moments.</em></h1><p>Little milestones, once-in-a-lifetime days and all the beautiful moments in between.</p></div></section>
+    <section class="section"><div class="container"><div class="featured-grid">{selected.map((cake) => <CakeCard cake={cake}/>)}</div></div></section>
+    <section class="cta-panel"><span class="eyebrow">Have a date in mind?</span><h2>Let's make it <em class="gold">memorable.</em></h2><p>Tell us what you're celebrating and we'll discuss a cake that feels just right.</p><a class="btn" href="/cake-studio">Start a cake enquiry ↗</a></section>
+  </main>
+</MainLayout>

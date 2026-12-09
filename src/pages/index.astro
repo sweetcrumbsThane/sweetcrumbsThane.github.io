@@ -1,0 +1,115 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CakeCard from "../components/CakeCard.astro";
+import { cakes } from "../data/cakes";
+import { site, whatsappLink } from "../data/site";
+import RotatingCake from "../components/RotatingCake";
+const featured = cakes.filter((cake) => cake.featured);
+---
+<MainLayout title={site.name}>
+  <main>
+    <section class="hero grain">
+      <div class="hero-bg"><img src="https://images.stockcake.com/public/8/d/4/8d435526-bee6-49df-9b90-9e71862b7935_large/gothic-chocolate-decadence-stockcake.jpg" alt="" fetchpriority="high" /></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow">Handcrafted cakes · Made with love</span>
+        <h1>Every creation<br />tells <em>a story.</em></h1>
+        <p class="hero-copy">Thoughtfully handcrafted cakes for life's most beautiful celebrations. Made with care, finished with imagination, remembered forever.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/creations">Discover our creations <span>↗</span></a>
+          <a class="btn btn-outline" href="/cake-studio">Create your cake</a>
+        </div>
+      </div>
+      <div class="container hero-bottom">
+        <span>SweetCrumbs · A boutique cake studio</span>
+        <span class="scroll-cue">Scroll to discover</span>
+        <span>01 — 06</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container intro-grid">
+        <div class="intro-photo image-frame reveal"><img src="https://images.stockcake.com/public/1/5/b/15b66fbb-ad62-42e3-ab49-527f14d88269_large/elegant-dessert-collection-stockcake.jpg" alt="Handcrafted cake detail" loading="lazy" /></div>
+        <div class="intro-copy reveal">
+          <span class="eyebrow">A little about SweetCrumbs</span>
+          <h2>Made by hand.<br /><em>Made with heart.</em></h2>
+          <p>{site.story}</p>
+          <p>From thoughtful details to the final finishing touch, every creation is an opportunity to make a celebration feel personal.</p>
+          <div class="intro-signature"><span class="script">With love, SweetCrumbs</span></div>
+          <a class="text-link mt-8" href="/our-story">Discover our story <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cake-showcase-section">
+      <div class="container cake-showcase-grid">
+        <div class="cake-showcase-copy reveal">
+          <span class="eyebrow">A closer look at the artistry</span>
+          <h2>Beauty in<br /><em class="gold">every detail.</em></h2>
+          <p>Explore a little sweetness from every angle. Our signature cake turns gently in a three-dimensional display, with rich chocolate, delicate buttercream and a touch of champagne gold.</p>
+          <a class="text-link" href="/creations">Explore our creations <span>↗</span></a>
+          <span class="cake-showcase-note">A little preview of the care behind every SweetCrumbs creation.</span>
+        </div>
+        <div class="cake-showcase-stage reveal">
+          <div class="cake-stage-glow"></div>
+          <RotatingCake client:load />
+          <span class="cake-stage-caption">THE SIGNATURE SHOWPIECE · 01</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container">
+        <div class="flex flex-wrap justify-between items-end gap-6">
+          <div class="section-heading reveal">
+            <span class="eyebrow">A taste of our artistry</span>
+            <h2>Selected <em class="gold">creations.</em></h2>
+            <p>Explore a few of the styles and celebrations that inspire us. Every cake can be discussed and personalised.</p>
+          </div>
+          <a class="btn btn-outline" href="/creations">View all creations ↗</a>
+        </div>
+        <div class="featured-grid">
+          {featured.map((cake) => <CakeCard cake={cake} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">For life's sweetest moments</span>
+          <h2>Made for <em>your moments.</em></h2>
+          <p>From intimate gatherings to once-in-a-lifetime celebrations, find a style that feels like you.</p>
+        </div>
+        <div class="occasion-grid">
+          <a class="occasion-card reveal" href="/creations?category=birthday"><img src="https://images.stockcake.com/public/5/9/e/59e3e39e-eb11-4bf9-aca1-f62b4d75f507_large/elegant-birthday-cake-stockcake.jpg" alt="Birthday cake collection" loading="lazy"/><div class="occasion-info"><small>Make a wish</small><h3>Birthdays</h3><span>Explore creations ↗</span></div></a>
+          <a class="occasion-card reveal" href="/creations?category=wedding"><img src="https://images.stockcake.com/public/f/d/2/fd27f5b6-dad8-4b9f-b1fe-d774cbae8572_large/elegant-wedding-cake-stockcake.jpg" alt="Wedding cake collection" loading="lazy"/><div class="occasion-info"><small>Forever begins</small><h3>Weddings</h3><span>Explore creations ↗</span></div></a>
+          <a class="occasion-card reveal" href="/creations?category=anniversary"><img src="https://images.stockcake.com/public/7/9/0/790713ed-4b0b-46d3-ab4c-841f40b60a9d_large/elegant-golden-cake-stockcake.jpg" alt="Anniversary cake collection" loading="lazy"/><div class="occasion-info"><small>Celebrate together</small><h3>Anniversaries</h3><span>Explore creations ↗</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-band">
+      <div class="story-image image-frame"><img src="https://images.stockcake.com/public/9/5/c/95ceb7cf-34af-4199-bf8f-1333d7916afa_medium/baker-decorating-cake-stockcake.jpg" alt="The art of handcrafted cakes" loading="lazy"/></div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">The heart behind every cake</span>
+        <h2>Not just a cake.<br /><em class="gold">A little piece of joy.</em></h2>
+        <p>SweetCrumbs is a home-based cake studio where each order receives personal attention. We believe the sweetest celebrations deserve something made especially for them.</p>
+        <a class="btn btn-outline mt-5" href="/our-story">Meet SweetCrumbs ↗</a>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <span class="ornament">✧ &nbsp; SWEET MOMENTS &nbsp; ✧</span>
+      <blockquote>“The best celebrations are made sweeter by the little details.”</blockquote>
+      <p>The SweetCrumbs philosophy</p>
+    </section>
+
+    <section class="cta-panel">
+      <span class="eyebrow">Your next celebration starts here</span>
+      <h2>Let's create something <em class="gold">beautiful.</em></h2>
+      <p>Have an idea in mind? Tell us about your occasion and let's discuss a cake made just for you.</p>
+      <a class="btn" href={whatsappLink("Hello SweetCrumbs! I would like to enquire about a cake for an upcoming celebration.")} target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a>
+    </section>
+  </main>
+</MainLayout>

@@ -1,0 +1,8 @@
+---
+const { eyebrow, title, description, centered = false } = Astro.props;
+---
+<div class={`section-heading ${centered ? "text-center mx-auto" : ""}`}>
+  <span class="eyebrow">{eyebrow}</span>
+  <h2>{title}</h2>
+  {description && <p class={centered ? "mx-auto" : ""}>{description}</p>}
+</div>

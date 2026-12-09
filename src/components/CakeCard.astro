@@ -1,0 +1,18 @@
+---
+import type { Cake } from "../data/cakes";
+const { cake } = Astro.props as { cake: Cake };
+---
+<article class="cake-card">
+  <a href={`/cake/${cake.slug}`} aria-label={`Explore ${cake.name}`}>
+    <div class="image-frame">
+      <img src={cake.image} alt={cake.name} loading="lazy" />
+    </div>
+    <div class="card-meta">
+      <div>
+        <div class="card-category">{cake.category}</div>
+        <h3>{cake.name}</h3>
+      </div>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </div>
+  </a>
+</article>

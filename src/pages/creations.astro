@@ -1,0 +1,22 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CakeGallery from "../components/CakeGallery";
+import { cakes } from "../data/cakes";
+---
+<MainLayout title="Our Creations" description="Explore handcrafted birthday, designer, wedding, chocolate and custom cakes by SweetCrumbs.">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">The SweetCrumbs collection</span>
+        <h1>Our <em class="gold">creations.</em></h1>
+        <p>A collection of handcrafted ideas for celebrations big and small. Explore the styles, find inspiration and enquire about a creation of your own.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <CakeGallery client:load cakes={cakes} />
+        <p class="text-sm muted mt-10">Every cake is made to order. Designs, flavours and availability are confirmed directly with SweetCrumbs.</p>
+      </div>
+    </section>
+  </main>
+</MainLayout>

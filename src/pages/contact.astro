@@ -1,0 +1,24 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { site, whatsappLink, phoneLink } from "../data/site";
+---
+<MainLayout title="Contact" description="Contact SweetCrumbs by WhatsApp or phone to enquire about a cake.">
+  <main>
+    <section class="page-hero"><div class="container"><span class="eyebrow">We'd love to hear from you</span><h1>Let's <em class="gold">talk cake.</em></h1><p>Have a celebration coming up or an idea you'd love to bring to life? Get in touch and let's start a conversation.</p></div></section>
+    <section class="section"><div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <div class="contact-item"><small>WhatsApp</small><strong>Start a conversation</strong><a class="text-link mt-2" href={whatsappLink("Hello SweetCrumbs! I'd like to enquire about a cake.")} target="_blank" rel="noreferrer">Message us ↗</a></div>
+        <div class="contact-item"><small>Phone</small><strong>{site.phoneNumber}</strong><a class="text-link mt-2" href={phoneLink()}>Call SweetCrumbs ↗</a></div>
+        <div class="contact-item"><small>Location</small><strong>{site.location}</strong><p class="text-sm muted mt-2">{site.serviceArea}</p></div>
+      </div>
+      <div class="contact-note">
+        <span class="eyebrow">A personal note</span>
+        <h2 class="mt-6">Every lovely cake begins with a conversation.</h2>
+        <p class="mt-6">As a home-based cake studio, we handle enquiries personally. Please share your occasion, preferred date, cake idea and any inspiration images when you contact us.</p>
+        <p>We can then discuss availability, design, flavours, size and pricing with you directly.</p>
+        <a class="btn mt-5" href={whatsappLink("Hello SweetCrumbs! I'd like to enquire about a cake. My occasion is: ")} target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a>
+      </div>
+    </div></section>
+  </main>
+</MainLayout>

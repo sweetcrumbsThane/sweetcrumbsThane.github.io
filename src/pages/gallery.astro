@@ -1,0 +1,11 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CakeGallery from "../components/CakeGallery";
+import { cakes } from "../data/cakes";
+---
+<MainLayout title="Gallery" description="A visual collection of SweetCrumbs cake inspiration and creations.">
+  <main>
+    <section class="page-hero"><div class="container"><span class="eyebrow">A closer look</span><h1>The <em class="gold">gallery.</em></h1><p>Explore details, designs and inspiration from the SweetCrumbs collection.</p></div></section>
+    <section class="section"><div class="container"><CakeGallery client:load cakes={cakes}/></div></section>
+  </main>
+</MainLayout>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Handcrafted cake detail placeholder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8DCCB"/><stop offset="1" stop-color="#171013"/></linearGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32 32 0" stroke="#947344" stroke-opacity=".07"/></pattern></defs>
+<rect width="900" height="1100" fill="url(#g)"/><rect width="900" height="1100" fill="url(#p)"/>
+<circle cx="450" cy="430" r="245" fill="none" stroke="#947344" stroke-opacity=".4"/><circle cx="450" cy="430" r="225" fill="none" stroke="#947344" stroke-opacity=".2"/>
+<path d="M450 230c-80 0-145 65-145 145v160h290V375c0-80-65-145-145-145Z" fill="#947344" fill-opacity=".12" stroke="#947344" stroke-width="3"/>
+<path d="M305 385h290M325 480h250" stroke="#947344" stroke-width="3" stroke-opacity=".7"/>
+<path d="M390 230q60-80 120 0" fill="none" stroke="#947344" stroke-width="4"/>
+<text x="450" y="790" fill="#947344" font-family="Georgia,serif" font-size="48" text-anchor="middle">SweetCrumbs</text>
+<text x="450" y="842" fill="#F4EBDD" font-family="Arial,sans-serif" font-size="18" letter-spacing="5" text-anchor="middle">HANDCRAFTED CAKE DETAIL PLACEHOLDER</text>
+<text x="450" y="900" fill="#F4EBDD" fill-opacity=".65" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">Replace with a real behind-the-scenes cake photo</text>
+</svg>

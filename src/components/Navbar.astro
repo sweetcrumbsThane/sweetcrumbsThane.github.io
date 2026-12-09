@@ -1,0 +1,43 @@
+---
+import { site } from "../data/site";
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Creations", href: "/creations" },
+  { label: "Cake Studio", href: "/cake-studio" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Celebrations", href: "/celebrations" },
+  { label: "Gallery", href: "/gallery" }
+];
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="SweetCrumbs home">
+      SweetCrumbs
+      <small>Every Creation Tells a Story</small>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      {links.map((link) => <a class={current === link.href ? "active" : ""} href={link.href}>{link.label}</a>)}
+      <a class="nav-cta" href="/contact">Enquire</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" data-menu-toggle>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 17h18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href="/contact">Contact & Enquiries</a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const nav = document.querySelector("[data-mobile-nav]");
+  toggle?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>

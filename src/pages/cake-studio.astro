@@ -1,0 +1,17 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CakeStudio from "../components/CakeStudio";
+---
+<MainLayout title="Cake Studio" description="Share your ideas and create a personalised cake enquiry with SweetCrumbs.">
+  <main>
+    <section class="page-hero">
+      <div class="container"><span class="eyebrow">A cake made around your idea</span><h1>The Cake <em class="gold">Studio.</em></h1><p>Tell us about your celebration, your favourite flavours and the design you have in mind. We'll turn your selections into a personal enquiry.</p></div>
+    </section>
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-heading mb-12"><span class="eyebrow">Let's dream it up</span><h2>Your idea.<br/><em class="gold">Your celebration.</em></h2><p>Choose your preferences below. You can change anything later when speaking directly with us.</p></div>
+        <CakeStudio client:load />
+      </div>
+    </section>
+  </main>
+</MainLayout>

@@ -1,0 +1,41 @@
+---
+import { site, whatsappLink, phoneLink } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">SweetCrumbs<small>Every Creation Tells a Story</small></a>
+        <p>Thoughtfully handcrafted cakes for life's most memorable celebrations. Made with love, one creation at a time.</p>
+        <span class="script">Made with love.</span>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="/creations">Our Creations</a>
+        <a href="/cake-studio">Cake Studio</a>
+        <a href="/our-story">Our Story</a>
+        <a href="/gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="/creations?category=birthday">Birthday Cakes</a>
+        <a href="/creations?category=designer">Designer Cakes</a>
+        <a href="/creations?category=wedding">Wedding Cakes</a>
+        <a href="/creations?category=chocolate">Chocolate Cakes</a>
+        <a href="/creations?category=desserts">Cupcakes & Desserts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Say Hello</h4>
+        <a href={whatsappLink("Hello SweetCrumbs! I would like to enquire about a cake.")} target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href={phoneLink()}>Call us</a>
+        <a href={site.instagramUrl} target="_blank" rel="noreferrer">Instagram {site.instagramHandle}</a>
+        <p>{site.location}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} SweetCrumbs. Made with love.</span>
+      <span>{site.announcement}</span>
+    </div>
+  </div>
+</footer>

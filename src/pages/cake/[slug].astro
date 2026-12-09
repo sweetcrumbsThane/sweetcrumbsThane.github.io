@@ -1,0 +1,36 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { cakes } from "../../data/cakes";
+import { whatsappLink } from "../../data/site";
+export function getStaticPaths() {
+  return cakes.map((cake) => ({ params: { slug: cake.slug }, props: { cake } }));
+}
+const { cake } = Astro.props;
+const message = `Hello SweetCrumbs! I'd like to enquire about ${cake.name}. Please share the available options and details.`;
+---
+<MainLayout title={cake.name} description={cake.description}>
+  <main>
+    <section class="page-hero">
+      <div class="container"><span class="eyebrow">{cake.category}</span><h1>{cake.name}</h1><p>A handcrafted idea for a celebration worth remembering.</p></div>
+    </section>
+    <section class="section">
+      <div class="container detail-grid">
+        <div class="image-frame detail-image"><img src={cake.image} alt={cake.name}/></div>
+        <div class="detail-copy">
+          <span class="eyebrow">A SweetCrumbs creation</span>
+          <h1>{cake.name}</h1>
+          <p>{cake.description}</p>
+          <p>{cake.note}</p>
+          <div class="detail-list">
+            <div><strong>Collection</strong><span>{cake.category}</span></div>
+            <div><strong>Flavour ideas</strong><span>{cake.flavours.join(", ")}</span></div>
+            <div><strong>Occasions</strong><span>{cake.occasions.join(", ")}</span></div>
+            <div><strong>Ordering</strong><span>Direct enquiry</span></div>
+          </div>
+          <a class="btn" href={whatsappLink(message)} target="_blank" rel="noreferrer">Enquire about this cake ↗</a>
+          <p class="text-xs muted mt-5">Photographs and descriptions are illustrative placeholders until replaced with the actual SweetCrumbs cake portfolio.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>
